@@ -1,0 +1,38 @@
+name = "risk_sharing_nonuniqueness"
+defaultTargets = [
+  "AKDisproofFull",
+  "AKAllN4",
+  "AKN3Degree",
+  "AKN3Corner",
+  "AKN3Sym",
+  "AKN3DB",
+]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "AKDisproofFull"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "AKAllN4"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "AKN3Degree"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "AKN3Corner"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "AKN3Sym"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "AKN3DB"
+srcDir = "lean"

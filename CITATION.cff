@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this companion code or Lean formalization, please cite it using the metadata below."
+type: software
+title: "Multiplicity and Uniqueness of Nash Equilibria in Strategic Risk Sharing (Companion Code and Lean 4 Artifacts)"
+authors:
+  - family-names: Sonntag
+    given-names: Sebastian
+    affiliation: Tampere University
+    email: sebastian@quantitative.fi
+version: 1.0.0
+date-released: 2026-12-26
+license: Apache-2.0
+repository-code: https://github.com/sebthedoc/risk-sharing-nonuniqueness
+keywords:
+  - risk-sharing games
+  - Nash equilibrium
+  - non-uniqueness
+  - exponential utility
+  - Brouwer degree
+  - formal verification
+  - Lean 4
