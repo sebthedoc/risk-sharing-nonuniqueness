@@ -13,7 +13,7 @@ With the Brouwer degree theorem (cited, not formalised) a negative determinant g
 equilibria. Three equilibria are not proved.
 
 ## Open
-Equal risk tolerances for `n >= 9`, and for `(n, |Omega|)` = (5,3), (5,4), (5,5), (6,3), (6,4), (7,3), (8,3).
+Equal risk tolerances for `n >= 9` (with `|Omega| >= 3`), and for `(n, |Omega|)` = (5,3), (5,4), (5,5), (6,3), (6,4), (7,3), (8,3).
 
 ## Changed
 - README, `CITATION.cff` and `lakefile.toml` updated. The other nine Lean files and six scripts are

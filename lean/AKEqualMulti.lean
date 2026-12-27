@@ -305,23 +305,23 @@ noncomputable def witnessLow : NegJacWitness (Fin 4) (Fin 3) :=
 /-! ## Realisation: beliefs for which a witness solves (N1)-(N3) -/
 
 /-- `C` solves the equilibrium conditions of the game `(δ, C*, Q*)` with multipliers `z`:
-positive probabilities `Q*`, `C*` market clearing with `E_{Q*} C* = 0`, `∑ z = 0`, and a
-pricing measure `p` with (N1) the first-order condition, (N2) the density, (N3) zero price. -/
+positive probabilities `Q*`, `C*` market clearing with `E_{Q*} C* = 0`, `∑ z = 0`, and `p` the
+pricing measure, with (N1) the first-order condition, (N2) the density, (N3) zero price. -/
 def IsEquilibrium {I Ω : Type*} [Fintype I] [Fintype Ω] (δ : I → ℝ) (Qs : Ω → ℝ)
-    (Cs : I → Ω → ℝ) (z : I → ℝ) (C : I → Ω → ℝ) : Prop :=
+    (Cs : I → Ω → ℝ) (z : I → ℝ) (C : I → Ω → ℝ) (p : Ω → ℝ) : Prop :=
   let M : Ω → ℝ := fun w =>
     ∑ j, δ j / (∑ k, δ k) * Real.log (1 + C j w / deltaNeg δ j)
-  let p : Ω → ℝ := fun w => Qs w * Real.exp (-M w) / ∑ v, Qs v * Real.exp (-M v)
   (∀ w, 0 < Qs w) ∧ (∑ w, Qs w = 1) ∧
   (∀ w, ∑ i, Cs i w = 0) ∧ (∀ i, ∑ w, Qs w * Cs i w = 0) ∧
   (∑ i, z i = 0) ∧
   (∀ i w, 0 < C i w + deltaNeg δ i) ∧ (∀ w, ∑ i, C i w = 0) ∧
   (∀ i w, C i w + δ i * Real.log (1 + C i w / deltaNeg δ i) = z i + Cs i w + δ i * M w) ∧
+  (∀ w, p w = Qs w * Real.exp (-M w) / ∑ v, Qs v * Real.exp (-M v)) ∧
   (∀ i, ∑ w, p w * C i w = 0)
 
 theorem exists_equilibrium {I Ω : Type*} [Fintype I] [Fintype Ω] [DecidableEq I] [Nonempty I]
     [Nonempty Ω] (W : NegJacWitness I Ω) :
-    ∃ (Qs : Ω → ℝ) (Cs : I → Ω → ℝ) (z : I → ℝ), IsEquilibrium W.δ Qs Cs z W.C := by
+    ∃ (Qs : Ω → ℝ) (Cs : I → Ω → ℝ) (z : I → ℝ), IsEquilibrium W.δ Qs Cs z W.C W.q := by
   have htot : (∑ k, W.δ k) ≠ 0 :=
     (Finset.sum_pos (fun i _ => W.δ_pos i) Finset.univ_nonempty).ne'
   set M : Ω → ℝ := fun w =>
@@ -365,7 +365,7 @@ theorem exists_equilibrium {I Ω : Type*} [Fintype I] [Fintype Ω] [DecidableEq 
     field_simp
   refine ⟨Qs, fun i w => H i w - z i, z, ?_⟩
   refine ⟨fun w => div_pos (mul_pos (W.q_pos w) (Real.exp_pos _)) hZpos, hQs1,
-    ?_, ?_, hz0, W.feas, W.market_clearing, ?_, ?_⟩
+    ?_, ?_, hz0, W.feas, W.market_clearing, ?_, fun w => (hp w).symm, W.zero_mean⟩
   · intro w
     rw [Finset.sum_sub_distrib, hHmc, hz0, sub_self]
   · intro i
@@ -375,10 +375,6 @@ theorem exists_equilibrium {I Ω : Type*} [Fintype I] [Fintype Ω] [DecidableEq 
     show W.C i w + W.δ i * Real.log (1 + W.C i w / deltaNeg W.δ i) =
       z i + (H i w - z i) + W.δ i * M w
     simp only [hH]; ring
-  · intro i
-    show ∑ w, Qs w * Real.exp (-M w) / (∑ v, Qs v * Real.exp (-M v)) * W.C i w = 0
-    simp only [hp]
-    exact W.zero_mean i
 
 /-! ## Headline theorems -/
 
@@ -399,7 +395,7 @@ private lemma finish {n m m₀ : ℕ} [NeZero n] (W : NegJacWitness (Fin n) (Fin
     (hm : m₀ ≤ m) (c : ℝ) (hc : ∀ i, W.δ i = c) :
     ∃ W' : NegJacWitness (Fin n) (Fin m), (∀ i, W'.δ i = c) ∧
       ∃ (Qs : Fin m → ℝ) (Cs : Fin n → Fin m → ℝ) (z : Fin n → ℝ),
-        IsEquilibrium W'.δ Qs Cs z W'.C := by
+        IsEquilibrium W'.δ Qs Cs z W'.C W'.q := by
   obtain ⟨W', h⟩ := lift W w₀ m hm
   have : Nonempty (Fin m) := ⟨Fin.castLE hm w₀⟩
   exact ⟨W', fun i => by rw [h]; exact hc i, exists_equilibrium W'⟩
@@ -411,7 +407,7 @@ theorem equal_tolerance_negative_det (n m : ℕ)
     (h : (n = 5 ∧ 6 ≤ m) ∨ (n = 6 ∧ 5 ≤ m) ∨ ((n = 7 ∨ n = 8) ∧ 4 ≤ m)) :
     ∃ W : NegJacWitness (Fin n) (Fin m), (∀ i, W.δ i = 1 / (n : ℝ)) ∧
       ∃ (Qs : Fin m → ℝ) (Cs : Fin n → Fin m → ℝ) (z : Fin n → ℝ),
-        IsEquilibrium W.δ Qs Cs z W.C := by
+        IsEquilibrium W.δ Qs Cs z W.C W.q := by
   rcases h with ⟨rfl, hm⟩ | ⟨rfl, hm⟩ | ⟨rfl | rfl, hm⟩
   · exact finish witnessE5 0 hm _ (fun i => by
       show ((δE5 i : ℚ) : ℝ) = _
@@ -435,7 +431,7 @@ theorem low_max_tolerance_negative_det :
     ∃ W : NegJacWitness (Fin 4) (Fin 3), (∑ i, W.δ i = 1) ∧
       (∀ i, W.δ i ≤ 5045688 / 10000000) ∧
       ∃ (Qs : Fin 3 → ℝ) (Cs : Fin 4 → Fin 3 → ℝ) (z : Fin 4 → ℝ),
-        IsEquilibrium W.δ Qs Cs z W.C := by
+        IsEquilibrium W.δ Qs Cs z W.C W.q := by
   refine ⟨witnessLow, ?_, ?_, exists_equilibrium witnessLow⟩
   · show ∑ i, ((δLow i : ℚ) : ℝ) = 1
     exact_mod_cast δLow_sum
