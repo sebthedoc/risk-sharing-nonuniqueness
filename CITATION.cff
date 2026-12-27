@@ -7,8 +7,9 @@ authors:
     given-names: Sebastian
     affiliation: Tampere University
     email: sebastian@quantitative.fi
-version: 1.0.0
-date-released: 2026-12-26
+version: 1.1.0
+date-released: 2026-12-27
+doi: 10.5281/zenodo.25667409
 license: Apache-2.0
 repository-code: https://github.com/sebthedoc/risk-sharing-nonuniqueness
 keywords:
