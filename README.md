@@ -121,6 +121,8 @@ The finite-set combinatorial consequence (`existsUnique_of_index_sum_one`) is fo
 
 ## Citation
 
+Version 1.4.0 is archived at [doi:10.5281/zenodo.25693270](https://doi.org/10.5281/zenodo.25693270); all versions: [doi:10.5281/zenodo.25667409](https://doi.org/10.5281/zenodo.25667409).
+
 See [CITATION.cff](CITATION.cff) for structured citation metadata (CFF 1.2.0).
 
 ## License

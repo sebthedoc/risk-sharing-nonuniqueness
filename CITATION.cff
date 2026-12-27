@@ -10,6 +10,10 @@ authors:
 version: 1.4.0
 date-released: 2026-12-27
 doi: 10.5281/zenodo.25667409
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25693270
+    description: "Version 1.4.0"
 license: Apache-2.0
 repository-code: https://github.com/sebthedoc/risk-sharing-nonuniqueness
 keywords:
