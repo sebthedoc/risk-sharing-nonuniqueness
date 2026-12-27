@@ -8,7 +8,7 @@ This repository provides self-contained, verified artifacts addressing the uniqu
 
 ## Overview
 
-On finite state spaces, multiple equilibria are possible exactly when $n \ge 4$ and $|\Omega| \ge 3$; with three agents the equilibrium exists and is unique. **Three agents on general probability spaces remain open.**
+**With three agents the Nash equilibrium is unique on any probability space. For every $n \ge 4$ there are risk tolerances and beliefs with several equilibria.** On finite state spaces, such risk tolerances and beliefs exist exactly when $n \ge 4$ and $|\Omega| \ge 3$ (not every choice of them gives several equilibria). With four agents and equal risk tolerances the equilibrium is again unique (any probability space). Existence of an equilibrium is due to Anthropelos and Kardaras; the equivalence of their equilibrium conditions with the best-response definition is their Theorem 4.2 and is cited, not formalized.
 
 The companion artifacts cover four main components:
 
@@ -20,7 +20,7 @@ The companion artifacts cover four main components:
    - Global unconditional positivity $\det(J_r) > 0$ at the symmetric point $\delta = (1/3, 1/3, 1/3)$ for all finite $\Omega$.
    - Exact finite-state difference identity for $D(A_r, B_r)$ and unconditional proof of $\det(J_r) \ge \det(A_r) > 0$ for $n = 3, |\Omega| = 2$.
 
-Uniqueness for three agents on general (non-finite) probability spaces remains open.
+Three agents on general probability spaces: existence and uniqueness for the equilibrium conditions (`lean/AKN3UniquenessGeneral.lean`). Four agents with equal risk tolerances: the same (`lean/AKEqualFour.lean`), through a state-by-state definiteness condition that works for any number of agents when it holds and fails for five equal tolerances. That failure is a limit of the method, not evidence of multiplicity; equal tolerances with $n \ge 5$ are open.
 
 ## Repository Structure
 
@@ -33,7 +33,9 @@ Uniqueness for three agents on general (non-finite) probability spaces remains o
 │   ├── AKN3Corner.lean       # n = 3 asymptotic corner theorem: delta -> (0, 0, 1)
 │   ├── AKN3Sym.lean          # n = 3 symmetric theorem: delta = (1/3, 1/3, 1/3)
 │   ├── AKN3DB.lean           # n = 3 general D(A_r, B_r) identity and |Omega| = 2 uniqueness
-│   └── AKN3Uniqueness.lean   # n = 3, finite Omega: det(J_r) > 0, existence and uniqueness
+│   ├── AKN3Uniqueness.lean   # n = 3, finite Omega: det(J_r) > 0, existence and uniqueness
+│   ├── AKN3UniquenessGeneral.lean  # n = 3, any probability space: existence and uniqueness
+│   └── AKEqualFour.lean      # equal tolerances, n = 4: existence and uniqueness; general PD condition
 ├── scripts/
 │   ├── verify_ak_brackets.py # 60-digit mpmath + Fraction check of disjoint root brackets
 │   ├── hunt_ak_n4.py         # Multi-core delta_max threshold sweep for n >= 4
@@ -54,18 +56,20 @@ Uniqueness for three agents on general (non-finite) probability spaces remains o
 | Section 3, Theorem `thm:disproof`: at least three distinct Nash equilibria at $n = 4, |\Omega| = 3$ | `lean/AKDisproofFull.lean` | `ak_4agent_3state_nonuniqueness`, `IsNashEq`, `isNashEq_z1`, `log_bounds_of_ge_one` |
 | Section 4, Theorem `thm:all_n4`: negative-Jacobian equilibrium for all $n \ge 4, |\Omega| \ge 3$ | `lean/AKAllN4.lean` | `AKAllN4.ak_all_n4_m3_counterexample`, `AKAllN4.JFun_col_sum_eq_zero`, `AKAllN4.SFun_pos` |
 | Section 6, Remark `rem:unweighted`, Lemma `lem:coercivity`, Theorem `thm:degree`: weighted coercivity and index-sum reduction | `lean/AKN3Degree.lean` | `AKN3Degree.unweighted_inner_prod_neg_counterexample`, `AKN3Degree.weighted_coercivity_linear`, `AKN3Degree.boundary_separation_bound`, `AKN3Degree.potential_linear_growth`, `AKN3Degree.homotopy_ne_zero`, `AKN3Degree.existsUnique_of_index_sum_one` |
-| Section 8, Theorem `thm:corner`: $n = 3$ asymptotic corner theorem as $\delta \to (0, 0, 1)$ | `lean/AKN3Corner.lean` | `AKN3Corner.regular_detA_limit_pos`, `AKN3Corner.regular_corner_DB_eq_three_cs`, `AKN3Corner.regular_corner_detJr_ge_detA`, `AKN3Corner.collapse_corner_DB_pos` |
-| Section 9, Theorem `thm:sym`: $n = 3$ symmetric theorem $\delta = (1/3, 1/3, 1/3)$ for all finite $\Omega$ | `lean/AKN3Sym.lean` | `AKN3Sym.sym_n3_pointwise_quad_pos`, `AKN3Sym.sym_n3_detJr_pos`, `AKN3Sym.sym_n3_tr_Jr_ge_four_thirds` |
-| Section 10 (two-state uniqueness, $n = 3, |\Omega| = 2$) and $D(A_r, B_r)$ identity | `lean/AKN3DB.lean` | `AKN3DB.general_DAB_eq_double_sum_diff`, `AKN3DB.general_DAB_eq_u_double_sum`, `AKN3DB.two_state_DAB_nonneg`, `AKN3DB.two_state_DB_nonneg`, `AKN3DB.two_state_detJr_ge_detA`, `AKN3DB.two_state_detJr_gt_detA_of_nonconst`, `AKN3DB.three_state_detB_eq_u_det` |
+| Section 9, Theorem `thm:corner`: $n = 3$ asymptotic corner theorem as $\delta \to (0, 0, 1)$ | `lean/AKN3Corner.lean` | `AKN3Corner.regular_detA_limit_pos`, `AKN3Corner.regular_corner_DB_eq_three_cs`, `AKN3Corner.regular_corner_detJr_ge_detA`, `AKN3Corner.collapse_corner_DB_pos` |
+| Section 10, Theorem `thm:sym`: $n = 3$ symmetric theorem $\delta = (1/3, 1/3, 1/3)$ for all finite $\Omega$ | `lean/AKN3Sym.lean` | `AKN3Sym.sym_n3_pointwise_quad_pos`, `AKN3Sym.sym_n3_detJr_pos`, `AKN3Sym.sym_n3_tr_Jr_ge_four_thirds` |
+| Section 11 (two-state uniqueness, $n = 3, |\Omega| = 2$) and $D(A_r, B_r)$ identity | `lean/AKN3DB.lean` | `AKN3DB.general_DAB_eq_double_sum_diff`, `AKN3DB.general_DAB_eq_u_double_sum`, `AKN3DB.two_state_DAB_nonneg`, `AKN3DB.two_state_DB_nonneg`, `AKN3DB.two_state_detJr_ge_detA`, `AKN3DB.two_state_detJr_gt_detA_of_nonconst`, `AKN3DB.three_state_detB_eq_u_det` |
 | Section 7, Theorems `thm:n3_unique` and `thm:n3_det`: existence and uniqueness for $n = 3$, finite $\Omega$ | `lean/AKN3Uniqueness.lean` | `AKN3Uniq.akn3_nash_existsUnique`, `AKN3Det.akn3_detJr_pos` |
+| Section 7, Theorem `thm:n3_general`: $n = 3$, general probability space | `lean/AKN3UniquenessGeneral.lean` | `AKN3Gen.akn3_nash_existsUnique_general`, `AKN3Paper.paper_existsUnique` |
+| Section 8, Proposition `prop:pd`, Theorem `thm:equal_four`: four agents, equal risk tolerances | `lean/AKEqualFour.lean` | `AKPD.akn4_equal_existsUnique`, `AKPD.nash_existsUnique`, `AKPDPaper.paper_form`, `AKPDPaper.not_pd_five` |
 
-All seven Lean files target `leanprover/lean4:v4.36.0` with Mathlib `v4.36.0` and use no `sorry`, no `admit`, and no custom axioms.
+All nine Lean files target `leanprover/lean4:v4.36.0` with Mathlib `v4.36.0` and use no `sorry`, no `admit`, and no custom axioms.
 
 ## Reproduction
 
 ### Lean 4 verification
 
-With [elan](https://github.com/leanprover/elan) installed, run one command from the repository root to fetch the pinned Mathlib `v4.36.0` cache and type-check all seven modules:
+With [elan](https://github.com/leanprover/elan) installed, run one command from the repository root to fetch the pinned Mathlib `v4.36.0` cache and type-check all nine modules:
 
 ```bash
 lake exe cache get && lake build
@@ -94,9 +98,9 @@ Dependencies vary by script (standard library `fractions` plus `mpmath` and, for
 
 ## Scope Note
 
-Every algebraic identity, analytic coercivity estimate, corner bound, symmetric positive-definiteness argument, two-state uniqueness inequality, three-agent existence and uniqueness statement, lifting construction, and rational root-bracket enclosure listed in the table above is formally checked in Lean 4.36.0 using standard axioms only.
+Every algebraic identity, analytic coercivity estimate, corner bound, symmetric positive-definiteness argument, two-state uniqueness inequality, three-agent existence and uniqueness statements, lifting construction, and rational root-bracket enclosure listed in the table above is formally checked in Lean 4.36.0 using standard axioms only.
 
-For three agents, `akn3_nash_existsUnique` states existence and uniqueness of the pair $(z, C)$ solving the equilibrium conditions; that these conditions characterise Nash equilibrium is Theorem 4.2 of Anthropelos and Kardaras and is cited, not formalized. Some Lean positivity certificates differ from those printed in Section 7 of the paper, which `scripts/verify_n3_determinant.py` checks.
+For three agents, `akn3_nash_existsUnique` (finite state space) and `akn3_nash_existsUnique_general`, `paper_existsUnique` (any probability space) state existence and uniqueness of the solution of the equilibrium conditions; that these conditions characterise Nash equilibrium is Theorem 4.2 of Anthropelos and Kardaras and is cited, not formalized. Some Lean positivity certificates differ from those printed in Section 7 of the paper, which `scripts/verify_n3_determinant.py` checks.
 
 The smooth Brouwer degree / Poincaré-Hopf step invoked in Section 6 to pass from the proper homotopy non-vanishing (`homotopy_ne_zero`) and global non-degeneracy (`det(J_r) > 0` at every equilibrium) to the integer index-sum identity $\sum_{z: F(z)=0} \operatorname{sgn} \det(J_r(z)) = 1$ is cited from the standard differential-topology literature rather than formalized from scratch in Lean:
 

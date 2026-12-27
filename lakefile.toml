@@ -7,6 +7,8 @@ defaultTargets = [
   "AKN3Sym",
   "AKN3DB",
   "AKN3Uniqueness",
+  "AKN3UniquenessGeneral",
+  "AKEqualFour",
 ]
 
 [[require]]
@@ -40,4 +42,12 @@ srcDir = "lean"
 
 [[lean_lib]]
 name = "AKN3Uniqueness"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "AKN3UniquenessGeneral"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "AKEqualFour"
 srcDir = "lean"
