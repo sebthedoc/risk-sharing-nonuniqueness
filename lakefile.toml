@@ -10,6 +10,8 @@ defaultTargets = [
   "AKN3UniquenessGeneral",
   "AKEqualFour",
   "AKEqualMulti",
+  "AKEqualAll",
+  "AKThreeEquilibria",
 ]
 
 [[require]]
@@ -55,4 +57,12 @@ srcDir = "lean"
 
 [[lean_lib]]
 name = "AKEqualMulti"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "AKEqualAll"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "AKThreeEquilibria"
 srcDir = "lean"
